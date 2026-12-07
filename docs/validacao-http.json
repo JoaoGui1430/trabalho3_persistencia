@@ -1,0 +1,38 @@
+{
+  "servidor": "Uvicorn real em porta local temporária",
+  "resultados": [
+    {
+      "rota": "/health",
+      "status": 200
+    },
+    {
+      "rota": "/docs",
+      "status": 200
+    },
+    {
+      "rota": "/openapi.json",
+      "status": 200
+    },
+    {
+      "rota": "/voos?empresa=AZU&origem=SBFZ&competencia=2026-09&limite=2",
+      "status": 200
+    },
+    {
+      "rota": "/aerodromos?uf=CE",
+      "status": 200
+    },
+    {
+      "rota": "/pistas?aerodromo_id=67",
+      "status": 200
+    },
+    {
+      "rota": "/empresas/AZU",
+      "status": 200
+    },
+    {
+      "rota": "/concessoes/004-anac-2017-sbfz",
+      "status": 200
+    }
+  ],
+  "status": "aprovado"
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "zip": "bem_candidato_2024_CE.zip",
+    "bytes_zip": 573102,
+    "csv": [
+      {
+        "arquivo": "bem_candidato_2024_CE.csv",
+        "bytes_csv": 5734900,
+        "registros": 23271,
+        "colunas": 19
+      }
+    ]
+  },
+  {
+    "zip": "consulta_cand_2024_CE.zip",
+    "bytes_zip": 1048059,
+    "csv": [
+      {
+        "arquivo": "consulta_cand_2024_CE.csv",
+        "bytes_csv": 7400116,
+        "registros": 13261,
+        "colunas": 51
+      }
+    ]
+  },
+  {
+    "zip": "consulta_coligacao_2024_CE.zip",
+    "bytes_zip": 149157,
+    "csv": [
+      {
+        "arquivo": "consulta_coligacao_2024_CE.csv",
+        "bytes_csv": 1846840,
+        "registros": 5122,
+        "colunas": 28
+      }
+    ]
+  },
+  {
+    "zip": "consulta_vagas_2024_CE.zip",
+    "bytes_zip": 5372,
+    "csv": [
+      {
+        "arquivo": "consulta_vagas_2024_CE.csv",
+        "bytes_csv": 85860,
+        "registros": 563,
+        "colunas": 15
+      }
+    ]
+  },
+  {
+    "zip": "rede_social_candidato_2024_CE.zip",
+    "bytes_zip": 369375,
+    "csv": [
+      {
+        "arquivo": "rede_social_candidato_2024_CE.csv",
+        "bytes_csv": 2483126,
+        "registros": 15467,
+        "colunas": 11
+      }
+    ]
+  }
+]

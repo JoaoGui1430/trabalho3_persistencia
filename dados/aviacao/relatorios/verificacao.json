@@ -1,0 +1,8 @@
+{
+  "status": "aprovado",
+  "colecoes": 5,
+  "registros": 64968,
+  "voos_reconciliados_com_originais": 64805,
+  "chaves_e_calculos_conferidos": true,
+  "sha256_originais_conferidos": true
+}

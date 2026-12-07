@@ -1,0 +1,994 @@
+{
+  "aerodromos": {
+    "$defs": {
+      "Localizacao": {
+        "additionalProperties": false,
+        "properties": {
+          "latitude": {
+            "anyOf": [
+              {
+                "maximum": 90,
+                "minimum": -90,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "maximum": 180,
+                "minimum": -180,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Longitude"
+          },
+          "altitude_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Altitude M"
+          },
+          "latitude_original": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Latitude Original"
+          },
+          "longitude_original": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Longitude Original"
+          }
+        },
+        "title": "Localizacao",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "pattern": "^\\d{1,10}$",
+        "title": "Id",
+        "type": "string"
+      },
+      "ciad": {
+        "title": "Ciad",
+        "type": "string"
+      },
+      "codigo_oaci": {
+        "pattern": "^[A-Z0-9]{4}$",
+        "title": "Codigo Oaci",
+        "type": "string"
+      },
+      "nome": {
+        "title": "Nome",
+        "type": "string"
+      },
+      "municipio": {
+        "title": "Municipio",
+        "type": "string"
+      },
+      "uf": {
+        "pattern": "^[A-Z]{2}$",
+        "title": "Uf",
+        "type": "string"
+      },
+      "pais": {
+        "title": "Pais",
+        "type": "string"
+      },
+      "tipo_uso": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Tipo Uso"
+      },
+      "situacao": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Situacao"
+      },
+      "localizacao": {
+        "$ref": "#/$defs/Localizacao"
+      },
+      "operacao_diurna": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Operacao Diurna"
+      },
+      "operacao_noturna": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Operacao Noturna"
+      },
+      "municipio_servido": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Municipio Servido"
+      },
+      "uf_servido": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Uf Servido"
+      },
+      "classe_rbac_153": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Classe Rbac 153"
+      },
+      "classe_rbac_107": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Classe Rbac 107"
+      },
+      "certificacao_operacional": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Certificacao Operacional"
+      },
+      "validade_cadastro": {
+        "anyOf": [
+          {
+            "format": "date",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Validade Cadastro"
+      },
+      "restricao": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Restricao"
+      }
+    },
+    "required": [
+      "id",
+      "ciad",
+      "codigo_oaci",
+      "nome",
+      "municipio",
+      "uf",
+      "pais",
+      "tipo_uso",
+      "situacao",
+      "localizacao",
+      "operacao_diurna",
+      "operacao_noturna",
+      "municipio_servido",
+      "uf_servido",
+      "classe_rbac_153",
+      "classe_rbac_107",
+      "certificacao_operacional",
+      "validade_cadastro",
+      "restricao"
+    ],
+    "title": "Aerodromo",
+    "type": "object"
+  },
+  "empresas_aereas": {
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "pattern": "^[A-Z]{3}$",
+        "title": "Id",
+        "type": "string"
+      },
+      "codigo_icao": {
+        "pattern": "^[A-Z]{3}$",
+        "title": "Codigo Icao",
+        "type": "string"
+      },
+      "razao_social": {
+        "title": "Razao Social",
+        "type": "string"
+      },
+      "estrangeira_fonte": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Estrangeira Fonte"
+      },
+      "servicos": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Servicos"
+      },
+      "endereco": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Endereco"
+      },
+      "cidade": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Cidade"
+      },
+      "uf": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Uf"
+      },
+      "cep": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Cep"
+      },
+      "telefone": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Telefone"
+      },
+      "email": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Email"
+      },
+      "instrumento_autorizacao": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Instrumento Autorizacao"
+      },
+      "data_instrumento": {
+        "anyOf": [
+          {
+            "format": "date",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Data Instrumento"
+      },
+      "situacao": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Situacao"
+      },
+      "data_atualizacao_fonte": {
+        "format": "date",
+        "title": "Data Atualizacao Fonte",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "codigo_icao",
+      "razao_social",
+      "estrangeira_fonte",
+      "servicos",
+      "endereco",
+      "cidade",
+      "uf",
+      "cep",
+      "telefone",
+      "email",
+      "instrumento_autorizacao",
+      "data_instrumento",
+      "situacao",
+      "data_atualizacao_fonte"
+    ],
+    "title": "EmpresaAerea",
+    "type": "object"
+  },
+  "pistas": {
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "pattern": "^[a-f0-9]{24}$",
+        "title": "Id",
+        "type": "string"
+      },
+      "aerodromo_id": {
+        "pattern": "^[0-9]{1,10}$",
+        "title": "Aerodromo Id",
+        "type": "string"
+      },
+      "pista_id": {
+        "pattern": "^[0-9]{1,10}$",
+        "title": "Pista Id",
+        "type": "string"
+      },
+      "comprimento_m": {
+        "exclusiveMinimum": 0,
+        "title": "Comprimento M",
+        "type": "number"
+      },
+      "largura_m": {
+        "exclusiveMinimum": 0,
+        "title": "Largura M",
+        "type": "number"
+      },
+      "resistencia": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Resistencia"
+      },
+      "pavimento": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Pavimento"
+      },
+      "codigo_referencia": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Codigo Referencia"
+      },
+      "cabeceira_menor_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Cabeceira Menor Id"
+      },
+      "regra_cabeceira_menor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Regra Cabeceira Menor"
+      },
+      "cabeceira_maior_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Cabeceira Maior Id"
+      },
+      "regra_cabeceira_maior": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Regra Cabeceira Maior"
+      },
+      "luz_eixo_pista": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Luz Eixo Pista"
+      },
+      "luz_borda_pista": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Luz Borda Pista"
+      },
+      "possui_variantes_cadastro": {
+        "title": "Possui Variantes Cadastro",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id",
+      "aerodromo_id",
+      "pista_id",
+      "comprimento_m",
+      "largura_m",
+      "resistencia",
+      "pavimento",
+      "codigo_referencia",
+      "cabeceira_menor_id",
+      "regra_cabeceira_menor",
+      "cabeceira_maior_id",
+      "regra_cabeceira_maior",
+      "luz_eixo_pista",
+      "luz_borda_pista",
+      "possui_variantes_cadastro"
+    ],
+    "title": "Pista",
+    "type": "object"
+  },
+  "concessoes": {
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+        "title": "Id",
+        "type": "string"
+      },
+      "contrato": {
+        "title": "Contrato",
+        "type": "string"
+      },
+      "objeto": {
+        "title": "Objeto",
+        "type": "string"
+      },
+      "codigos_iata": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Codigos Iata",
+        "type": "array"
+      },
+      "concessionaria": {
+        "title": "Concessionaria",
+        "type": "string"
+      },
+      "cnpj": {
+        "pattern": "^\\d{1,14}$",
+        "title": "Cnpj",
+        "type": "string"
+      },
+      "cnpj_tem_14_digitos": {
+        "title": "Cnpj Tem 14 Digitos",
+        "type": "boolean"
+      },
+      "data_assinatura": {
+        "format": "date",
+        "title": "Data Assinatura",
+        "type": "string"
+      },
+      "data_eficacia": {
+        "format": "date",
+        "title": "Data Eficacia",
+        "type": "string"
+      },
+      "prazo_anos": {
+        "exclusiveMinimum": 0,
+        "title": "Prazo Anos",
+        "type": "integer"
+      },
+      "aeroportos_oaci": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Aeroportos Oaci",
+        "type": "array"
+      },
+      "aeroportos_recorte_oaci": {
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "title": "Aeroportos Recorte Oaci",
+        "type": "array"
+      },
+      "data_atualizacao_fonte": {
+        "format": "date",
+        "title": "Data Atualizacao Fonte",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "contrato",
+      "objeto",
+      "codigos_iata",
+      "concessionaria",
+      "cnpj",
+      "cnpj_tem_14_digitos",
+      "data_assinatura",
+      "data_eficacia",
+      "prazo_anos",
+      "aeroportos_oaci",
+      "aeroportos_recorte_oaci",
+      "data_atualizacao_fonte"
+    ],
+    "title": "Concessao",
+    "type": "object"
+  },
+  "voos": {
+    "$defs": {
+      "Horarios": {
+        "additionalProperties": false,
+        "properties": {
+          "partida_prevista": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Partida Prevista"
+          },
+          "partida_real": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Partida Real"
+          },
+          "chegada_prevista": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chegada Prevista"
+          },
+          "chegada_real": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chegada Real"
+          }
+        },
+        "required": [
+          "partida_prevista",
+          "partida_real",
+          "chegada_prevista",
+          "chegada_real"
+        ],
+        "title": "Horarios",
+        "type": "object"
+      },
+      "MedidasVoo": {
+        "additionalProperties": false,
+        "properties": {
+          "desvio_partida_minutos": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Desvio Partida Minutos"
+          },
+          "desvio_chegada_minutos": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Desvio Chegada Minutos"
+          },
+          "atraso_partida_minutos": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Atraso Partida Minutos"
+          },
+          "atraso_chegada_minutos": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Atraso Chegada Minutos"
+          },
+          "duracao_real_minutos": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duracao Real Minutos"
+          },
+          "desvio_maior_24h": {
+            "title": "Desvio Maior 24H",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "desvio_partida_minutos",
+          "desvio_chegada_minutos",
+          "atraso_partida_minutos",
+          "atraso_chegada_minutos",
+          "duracao_real_minutos",
+          "desvio_maior_24h"
+        ],
+        "title": "MedidasVoo",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "pattern": "^[a-f0-9]{24}$",
+        "title": "Id",
+        "type": "string"
+      },
+      "empresa_icao": {
+        "pattern": "^[A-Z]{3}$",
+        "title": "Empresa Icao",
+        "type": "string"
+      },
+      "empresa_nome_vra": {
+        "title": "Empresa Nome Vra",
+        "type": "string"
+      },
+      "numero_voo": {
+        "title": "Numero Voo",
+        "type": "string"
+      },
+      "codigo_di": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Codigo Di"
+      },
+      "tipo_linha": {
+        "const": "N",
+        "title": "Tipo Linha",
+        "type": "string"
+      },
+      "modelo_equipamento": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Modelo Equipamento"
+      },
+      "numero_assentos": {
+        "minimum": 0,
+        "title": "Numero Assentos",
+        "type": "integer"
+      },
+      "origem_oaci": {
+        "pattern": "^[A-Z0-9]{4}$",
+        "title": "Origem Oaci",
+        "type": "string"
+      },
+      "destino_oaci": {
+        "pattern": "^[A-Z0-9]{4}$",
+        "title": "Destino Oaci",
+        "type": "string"
+      },
+      "origem_id": {
+        "pattern": "^\\d{1,10}$",
+        "title": "Origem Id",
+        "type": "string"
+      },
+      "destino_id": {
+        "pattern": "^\\d{1,10}$",
+        "title": "Destino Id",
+        "type": "string"
+      },
+      "origem_uf": {
+        "title": "Origem Uf",
+        "type": "string"
+      },
+      "destino_uf": {
+        "title": "Destino Uf",
+        "type": "string"
+      },
+      "origem_descricao": {
+        "title": "Origem Descricao",
+        "type": "string"
+      },
+      "destino_descricao": {
+        "title": "Destino Descricao",
+        "type": "string"
+      },
+      "horarios": {
+        "$ref": "#/$defs/Horarios"
+      },
+      "situacao": {
+        "enum": [
+          "REALIZADO",
+          "CANCELADO"
+        ],
+        "title": "Situacao",
+        "type": "string"
+      },
+      "justificativa": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Justificativa"
+      },
+      "referencia": {
+        "format": "date",
+        "title": "Referencia",
+        "type": "string"
+      },
+      "competencia": {
+        "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+        "title": "Competencia",
+        "type": "string"
+      },
+      "situacao_partida_fonte": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Situacao Partida Fonte"
+      },
+      "situacao_chegada_fonte": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Situacao Chegada Fonte"
+      },
+      "codeshare": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Codeshare"
+      },
+      "medidas": {
+        "$ref": "#/$defs/MedidasVoo"
+      }
+    },
+    "required": [
+      "id",
+      "empresa_icao",
+      "empresa_nome_vra",
+      "numero_voo",
+      "codigo_di",
+      "tipo_linha",
+      "modelo_equipamento",
+      "numero_assentos",
+      "origem_oaci",
+      "destino_oaci",
+      "origem_id",
+      "destino_id",
+      "origem_uf",
+      "destino_uf",
+      "origem_descricao",
+      "destino_descricao",
+      "horarios",
+      "situacao",
+      "justificativa",
+      "referencia",
+      "competencia",
+      "situacao_partida_fonte",
+      "situacao_chegada_fonte",
+      "codeshare",
+      "medidas"
+    ],
+    "title": "Voo",
+    "type": "object"
+  }
+}

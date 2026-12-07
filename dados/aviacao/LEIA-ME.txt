@@ -1,0 +1,126 @@
+TRABALHO 3 - BASES DE AVIACAO CIVIL
+
+Tema: consulta e analise de voos nacionais ligados ao Nordeste.
+Periodo de operacoes: agosto, setembro e outubro de 2026.
+Fonte: Agencia Nacional de Aviacao Civil (ANAC).
+
+RECORTE
+Usamos registros VRA com Codigo Tipo Linha = N e pelo menos uma ponta
+(origem ou destino) nos estados AL, BA, CE, MA, PB, PE, PI, RN ou SE.
+Voos entre dois aeroportos do Nordeste sao contados apenas uma vez.
+Mantemos os aeroportos de outras regioes que se ligam ao Nordeste.
+Nao se trata de todos os voos do Brasil nem de todo o ano de 2026.
+O VRA inclui voos realizados sem previsao, alem de voos previstos.
+
+ARQUIVOS
+Originais preservados: dados/aviacao/originais/.
+Cinco CSVs para futura importacao: dados/aviacao/tratados/.
+Relatorio e contagens: dados/aviacao/relatorios/limpeza.json.
+Campos e tipos: dados/aviacao/relatorios/dicionario.csv.
+Problemas encontrados: dados/aviacao/relatorios/ocorrencias_limpeza.csv.
+Links oficiais, tamanhos e SHA-256: dados/aviacao/relatorios/fontes.json.
+Comparacao com o exemplo TSE: relatorios/referencia_professor.json.
+Os arquivos de vacina, Camara e janeiro de 2024 nao integram o recorte.
+
+COLECOES E CHAVES
+1. voos: id estavel, empresa_icao, origem_id, destino_id, horarios,
+   numero do voo, situacao, equipamento, assentos e medidas derivadas.
+2. aerodromos: id do aerodromo, CIAD, OACI, nome, municipio, UF,
+   coordenadas, altitude, tipo de uso e dados cadastrais.
+3. pistas: id do documento, pista_id, aerodromo_id, dimensoes,
+   pavimento, resistencia, cabeceiras e iluminacao.
+4. empresas_aereas: codigo_icao, razao social, servicos, endereco,
+   contatos e instrumento de autorizacao.
+5. concessoes: contrato, objeto, concessionaria, CNPJ, datas,
+   prazo e listas de aeroportos mencionados no contrato.
+
+Um CSV corresponde a uma colecao. Ha mais de oito atributos em cada um.
+O identificador preserva a distincao entre registros, datas e horarios.
+Numero do voo sozinho NAO identifica um documento.
+
+RELACIONAMENTOS
+voos.empresa_icao -> empresas_aereas.codigo_icao (N:1).
+voos.origem_id e destino_id -> aerodromos.id (N:1).
+pistas.aerodromo_id -> aerodromos.id (N:1).
+concessoes.aeroportos_recorte_oaci -> aerodromos.codigo_oaci (1:N).
+Empresas e aeroportos possuem relacao N:N intermediada pelos voos.
+Nao inventamos uma relacao 1:1 entre colecoes para completar uma lista.
+No MongoDB podemos incorporar localizacao em cada aerodromo, preservando
+as referencias entre colecoes e usando $lookup para os detalhes do voo.
+
+LIMPEZA
+- UTF-8 com BOM, separador ponto e virgula e cabecalho uniforme.
+- Campos renomeados em portugues sem acentos e com sublinhados.
+- Espacos excedentes e marcadores N/I, N/A, null, "." e ".."
+  isolados sao tratados como ausencias. Zero numerico continua sendo zero.
+- Datas usam ISO 8601; horarios VRA usam Brasilia, UTC-03:00.
+- Identificadores e CEP/CNPJ continuam textos para preservar zeros.
+- Numeros cientificos das pistas convertidos sem arredondar IDs.
+- Coordenadas convertidas para graus decimais, com texto original mantido.
+- Duplicatas exatas removidas; registros diferentes da mesma pista nao
+  sao arbitrariamente descartados. Variantes ficam sinalizadas.
+- Cabecalho ausente de pistas reconstruido por confronto com o JSON
+  publicado na mesma pasta oficial. Os dois primeiros campos, constantes
+  de agrupamento, nao sao atributos de negocio e foram omitidos.
+- Codigos OACI dos contratos extraidos do contrato e do objeto; campos
+  originais permanecem no CSV. Nao alinhamos listas IATA e OACI por posicao.
+- Cancelamentos e campos vazios validos sao preservados.
+- Falhas de data ou de referencia seriam registradas no relatorio,
+  sem fabricar horarios ou cadastros para completar os cruzamentos.
+
+IMPORTACAO NO MONGODB
+Os CSVs sao lidos pelo script de importacao, com conversao de numeros,
+booleanos, datas e listas JSON segundo o dicionario. Campo vazio e
+convertido para null, nunca automaticamente para zero.
+Os dados sao inseridos em lotes e identificados por chaves estaveis.
+A reimportacao reconhece os mesmos identificadores e evita duplicacoes.
+Datas e horarios sao armazenados como BSON datetime em UTC.
+O projeto inclui conexao com MongoDB, importacao em lotes e API de consultas.
+Consulte o README.md na raiz para instalar, importar e executar a aplicacao.
+
+INTERPRETACAO E USO DOS DADOS
+- Quantidade de voos por mes, dia, empresa, aeroporto e rota.
+- Voos realizados e cancelados, com denominador explicito.
+- Desvio de partida/chegada = horario real menos horario previsto.
+  Valores negativos significam antecipacao e sao mantidos.
+- Atraso = maximo entre desvio e zero. Nao confundir media do atraso
+  com media do desvio, nem media de todos os voos com media dos atrasados.
+- Atrasos acima de 30, 60 ou 120 minutos, declarando o limiar e a base.
+- Duracao = chegada real menos partida real, quando nao negativa.
+  Este intervalo nao comprova tempo efetivo de aeronave em voo.
+- Oferta de assentos, sem chamar esse valor de passageiros transportados.
+- Comparacao entre os tres meses; nao inferir padroes de todo o ano.
+
+Para atrasos, considerar somente realizados com horario previsto e real
+disponiveis. Os realizados sem previsao continuam na base, mas nao entram
+na media de atraso. Cancelados nao recebem atraso ou duracao igual a zero.
+Para percentual de cancelamento entre previstos, usar somente registros
+com partida prevista no denominador. Essas medidas sao descritivas do
+recorte, nao uma reproducao certificada dos indicadores oficiais ANAC.
+
+LIMITACOES DOS CADASTROS
+Os cadastros e contratos sao fotografias com datas proprias, nao retratos
+garantidos da situacao juridica/operacional de cada voo de 2026.
+Empresas informam atualizacao em 06/04/2026; concessoes em 01/08/2026.
+O diretorio de caracteristicas informa arquivo de 2023 e o de pistas,
+arquivo de 2024. As pastas dizem publicos, mas os arquivos tambem incluem
+privados; a classificacao foi lida dos registros. Um voo nao pode ser
+atribuido a uma pista especifica: VRA identifica aeroportos, nao pistas.
+O cruzamento com concessoes e contextual; nao prova que uma concessionaria
+causou ou evitou atrasos. Listas de aeroportos fora do recorte continuam
+em aeroportos_oaci; a chave de relacionamento e aeroportos_recorte_oaci.
+
+REPRODUCAO (na raiz do projeto)
+python scripts/baixar_dados_aviacao.py
+python scripts/preparar_csv_aviacao.py
+python scripts/verificar_csv_aviacao.py
+
+REFERENCIAS DE INTERPRETACAO
+VRA e horario de Brasilia:
+https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/voos-e-operacoes-aereas/voo-regular-ativo-vra/62-voo-regular-ativo-vra
+Natureza da linha (N = Nacional):
+https://pergamum.anac.gov.br/pergamum/vinculos/IAC1504.pdf
+Diretorio dos meses de 2026:
+https://siros.anac.gov.br/siros/registros/diversos/vra/2026/
+JSON para conferir campos de pistas:
+https://sistemas.anac.gov.br/dadosabertos/Aerodromos/Aer%C3%B3dromos%20P%C3%BAblicos/Pistas%20de%20Pouso%20e%20Decolagem/pda_aerodromos_publicos_pistas_pouso_decolagem.json

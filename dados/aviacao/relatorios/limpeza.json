@@ -1,0 +1,91 @@
+{
+  "recorte": "Tipo de linha N; origem ou destino no Nordeste; agosto a outubro de 2026",
+  "horario": "Horário de Brasília, UTC-03:00, conforme metadados VRA",
+  "colecoes": {
+    "aerodromos": {
+      "registros_originais": 6881,
+      "duplicatas_exatas_removidas": 8,
+      "registros_unicos_antes_recorte": 6873,
+      "registros_tratados": 62,
+      "atributos": 23,
+      "bytes_csv": 12568
+    },
+    "voos": {
+      "registros_originais": 260981,
+      "por_mes": {
+        "2026_08": {
+          "originais": 88013,
+          "selecionados": 21908,
+          "duplicatas_exatas_removidas": 0
+        },
+        "2026_09": {
+          "originais": 85838,
+          "selecionados": 21364,
+          "duplicatas_exatas_removidas": 0
+        },
+        "2026_10": {
+          "originais": 87130,
+          "selecionados": 21533,
+          "duplicatas_exatas_removidas": 0
+        }
+      },
+      "duplicatas_exatas_removidas": 0,
+      "registros_tratados": 64805,
+      "atributos": 33,
+      "bytes_csv": 26448030
+    },
+    "empresas_aereas": {
+      "registros_originais": 729,
+      "duplicatas_exatas_removidas": 0,
+      "registros_unicos_antes_recorte": 729,
+      "registros_tratados": 8,
+      "atributos": 15,
+      "bytes_csv": 2829
+    },
+    "pistas": {
+      "registros_originais": 31806,
+      "duplicatas_exatas_removidas": 27774,
+      "registros_unicos_antes_recorte": 4032,
+      "chaves_com_variantes": 0,
+      "pistas_distintas": 74,
+      "registros_tratados": 74,
+      "atributos": 15,
+      "bytes_csv": 9523
+    },
+    "concessoes": {
+      "registros_originais": 19,
+      "duplicatas_exatas_removidas": 0,
+      "registros_unicos_antes_recorte": 19,
+      "registros_tratados": 19,
+      "atributos": 12,
+      "bytes_csv": 5254
+    }
+  },
+  "relacionamentos": {
+    "aeroportos_sem_cadastro": [],
+    "empresas_sem_cadastro": [],
+    "pistas_sem_aerodromo": 0,
+    "voos_sem_origem": 0,
+    "voos_sem_destino": 0,
+    "voos_sem_empresa": 0
+  },
+  "problemas_por_motivo": {},
+  "voos_por_situacao": {
+    "REALIZADO": 64109,
+    "CANCELADO": 696
+  },
+  "cobertura_horarios": {
+    "realizados_com_previsao": 63541,
+    "realizados_sem_previsao": 568,
+    "registros_com_desvio_partida": 63541,
+    "registros_com_duracao": 64109
+  },
+  "total_registros": 64968,
+  "bytes_tratados": 26478204,
+  "comparacao_professor": {
+    "registros_professor": 57684,
+    "bytes_csv_professor": 17550842,
+    "registros_aviacao": 64968,
+    "bytes_csv_aviacao": 26478204
+  }
+}

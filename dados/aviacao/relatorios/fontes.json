@@ -1,0 +1,44 @@
+[
+  {
+    "arquivo": "dados/aviacao/originais/aerodromos.csv",
+    "url": "https://sistemas.anac.gov.br/dadosabertos/Aerodromos/Aer%C3%B3dromos%20P%C3%BAblicos/Caracter%C3%ADsticas%20Gerais/pda_aerodromos_publicos_caracteristicas_gerais.csv",
+    "bytes": 2520736,
+    "sha256": "54ba035ef5efe0cefd2e48ff2b4a2f50493ecff4f79de8272afbf4b7bc585695"
+  },
+  {
+    "arquivo": "dados/aviacao/originais/pistas.csv",
+    "url": "https://sistemas.anac.gov.br/dadosabertos/Aerodromos/Aer%C3%B3dromos%20P%C3%BAblicos/Pistas%20de%20Pouso%20e%20Decolagem/pda_aerodromos_publicos_pistas_pouso_decolagem.csv",
+    "bytes": 4767437,
+    "sha256": "8a079fc3ccbd82c2c68fe5bde149bc28ff584201c23e7d2db3571c1ac76a187d"
+  },
+  {
+    "arquivo": "dados/aviacao/originais/empresas_aereas.csv",
+    "url": "https://sistemas.anac.gov.br/dadosabertos/Operador%20A%C3%A9reo/Empresas%20Aereas%20Nacionais/pda_empresas_aereas_nacionais.csv",
+    "bytes": 212216,
+    "sha256": "15bc62fee5e0dfbc4a822d03ec97b3a606b996d3907628c9426ab072e5752811"
+  },
+  {
+    "arquivo": "dados/aviacao/originais/concessoes.csv",
+    "url": "https://sistemas.anac.gov.br/dadosabertos/Certifica%C3%A7%C3%A3o%20e%20Outorga/Dados%20Gerais%20das%20Concessoes%20de%20Aeroportos/Concessoes_Aeroportos.csv",
+    "bytes": 4261,
+    "sha256": "1e9620292b7f0cbe14b53c4404a3d4b1321099eb80ff1b51f65bb107fbdf5d3f"
+  },
+  {
+    "arquivo": "dados/aviacao/originais/voos_2026_08.csv",
+    "url": "https://siros.anac.gov.br/siros/registros/diversos/vra/2026/VRA_2026_08.csv",
+    "bytes": 27584629,
+    "sha256": "dac871276a062e43e88ac4f11388024cb326edaab0d474123e58f9425306d4bc"
+  },
+  {
+    "arquivo": "dados/aviacao/originais/voos_2026_09.csv",
+    "url": "https://siros.anac.gov.br/siros/registros/diversos/vra/2026/VRA_2026_09.csv",
+    "bytes": 26850750,
+    "sha256": "85f067c0ccb77f6816a2371b1f9e2997f2a0092233eec27d0cefd245b462ea6c"
+  },
+  {
+    "arquivo": "dados/aviacao/originais/voos_2026_10.csv",
+    "url": "https://siros.anac.gov.br/siros/registros/diversos/vra/2026/VRA_2026_10.csv",
+    "bytes": 27182411,
+    "sha256": "0c450456e71a5bf1e3d8d40b3fecfb08decd0f15a8fd37496b83266d762e80bf"
+  }
+]

@@ -1,0 +1,118 @@
+{
+  "data_validacao": "2026-12-07",
+  "ambiente": {
+    "python": "3.14.3",
+    "mongodb": "9.0.2",
+    "pacotes": {
+      "fastapi": "0.165.2",
+      "uvicorn": "0.56.0",
+      "pymongo": "4.20.2",
+      "pydantic": "2.14.4",
+      "python-dotenv": "1.2.4",
+      "pytest": "9.2.0",
+      "httpx2": "2.18.1"
+    }
+  },
+  "testes": {
+    "tests": 47,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "http": {
+    "servidor": "Uvicorn real em porta local temporária",
+    "resultados": [
+      {
+        "rota": "/health",
+        "status": 200
+      },
+      {
+        "rota": "/docs",
+        "status": 200
+      },
+      {
+        "rota": "/openapi.json",
+        "status": 200
+      },
+      {
+        "rota": "/voos?empresa=AZU&origem=SBFZ&competencia=2026-09&limite=2",
+        "status": 200
+      },
+      {
+        "rota": "/aerodromos?uf=CE",
+        "status": 200
+      },
+      {
+        "rota": "/pistas?aerodromo_id=67",
+        "status": 200
+      },
+      {
+        "rota": "/empresas/AZU",
+        "status": 200
+      },
+      {
+        "rota": "/concessoes/004-anac-2017-sbfz",
+        "status": 200
+      }
+    ],
+    "status": "aprovado"
+  },
+  "importacao": {
+    "banco": "aviacao_nordeste",
+    "reimportacao": [
+      {
+        "colecao": "aerodromos",
+        "processados": 62,
+        "inseridos": 0,
+        "encontrados": 62,
+        "modificados": 0
+      },
+      {
+        "colecao": "empresas_aereas",
+        "processados": 8,
+        "inseridos": 0,
+        "encontrados": 8,
+        "modificados": 0
+      },
+      {
+        "colecao": "pistas",
+        "processados": 74,
+        "inseridos": 0,
+        "encontrados": 74,
+        "modificados": 0
+      },
+      {
+        "colecao": "concessoes",
+        "processados": 19,
+        "inseridos": 0,
+        "encontrados": 19,
+        "modificados": 0
+      },
+      {
+        "colecao": "voos",
+        "processados": 64805,
+        "inseridos": 0,
+        "encontrados": 64805,
+        "modificados": 0
+      }
+    ],
+    "status": "aprovado"
+  },
+  "contagens_banco": {
+    "aerodromos": 62,
+    "empresas_aereas": 8,
+    "pistas": 74,
+    "concessoes": 19,
+    "voos": 64805
+  },
+  "dependencias": "No broken requirements found.",
+  "gitignore": "Conferido em repositorio temporario: arquivos privados e originais ignorados; codigo, pacote e fontes permitidos.",
+  "reorganizacao": {
+    "pasta_dados": "dados/aviacao",
+    "originais": "dados/aviacao/originais",
+    "arquivos_python_sem_comentarios_e_docstrings": true,
+    "hashes_originais_e_tratados_preservados": true,
+    "preparacao_e_reconciliacao_csv": "aprovado",
+    "pacote_e_gitignore_conferidos": true
+  }
+}

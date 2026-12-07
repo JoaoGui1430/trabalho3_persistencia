@@ -1,0 +1,41 @@
+{
+  "banco": "aviacao_nordeste",
+  "reimportacao": [
+    {
+      "colecao": "aerodromos",
+      "processados": 62,
+      "inseridos": 0,
+      "encontrados": 62,
+      "modificados": 0
+    },
+    {
+      "colecao": "empresas_aereas",
+      "processados": 8,
+      "inseridos": 0,
+      "encontrados": 8,
+      "modificados": 0
+    },
+    {
+      "colecao": "pistas",
+      "processados": 74,
+      "inseridos": 0,
+      "encontrados": 74,
+      "modificados": 0
+    },
+    {
+      "colecao": "concessoes",
+      "processados": 19,
+      "inseridos": 0,
+      "encontrados": 19,
+      "modificados": 0
+    },
+    {
+      "colecao": "voos",
+      "processados": 64805,
+      "inseridos": 0,
+      "encontrados": 64805,
+      "modificados": 0
+    }
+  ],
+  "status": "aprovado"
+}
