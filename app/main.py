@@ -6,7 +6,7 @@ from pymongo.database import Database
 from pymongo.errors import DuplicateKeyError, PyMongoError
 
 from app.database import COLECOES, get_db
-from app.routers import cadastros, recursos, voos
+from app.routers import cadastros, estatisticas, recursos, voos
 
 logging.basicConfig(level=logging.INFO, format='%(levelname)s %(name)s: %(message)s')
 logger = logging.getLogger('api_aviacao')
@@ -15,6 +15,7 @@ app = FastAPI(title='API de Aviação - Nordeste', version='0.1.0',
     description='Voos nacionais ligados ao Nordeste, agosto a outubro de 2026.')
 app.include_router(voos.router)
 app.include_router(recursos.router)
+app.include_router(estatisticas.router)
 for _cadastro in cadastros.CADASTROS:
     app.include_router(cadastros.montar(_cadastro))
 

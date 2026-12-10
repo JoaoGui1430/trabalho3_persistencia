@@ -139,6 +139,33 @@ class Voo(Documento):
     medidas: MedidasVoo
 
 
+class MetricasVoos(BaseModel):
+    voos: int = Field(ge=0)
+    realizados: int = Field(ge=0)
+    cancelados: int = Field(ge=0)
+    taxa_cancelamento_pct: float = Field(ge=0, le=100)
+    atraso_medio_minutos: float | None
+    assentos_total: int = Field(ge=0)
+
+
+class EstatisticaEmpresa(MetricasVoos):
+    codigo_icao: str
+    razao_social: str
+
+
+class EstatisticaMes(MetricasVoos):
+    competencia: str
+
+
+class EstatisticaRota(MetricasVoos):
+    origem_oaci: str
+    origem_nome: str
+    origem_municipio: str
+    destino_oaci: str
+    destino_nome: str
+    destino_municipio: str
+
+
 T = TypeVar('T')
 
 

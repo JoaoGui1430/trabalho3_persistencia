@@ -122,7 +122,8 @@ def test_sistema_documentacao_e_rotas_de_consulta(api):
     assert set(schema['paths']['/voos']) == {'get'}
     assert set(schema['paths']['/aerodromos']) == {'get', 'post'}
     assert set(schema['paths']['/aerodromos/{id_registro}']) == {'get', 'put', 'patch', 'delete'}
-    assert len(schema['paths']) == 12
+    assert len(schema['paths']) == 15
+    assert set(schema['paths']['/estatisticas/empresas']) == {'get'}
     assert api.post('/voos',json={}).status_code == 405
 
 
