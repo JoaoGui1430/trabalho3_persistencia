@@ -1,7 +1,8 @@
 {
-  "data_validacao": "2026-12-07",
+  "data_validacao": "2026-12-10",
   "ambiente": {
-    "python": "3.14.3",
+    "sistema_operacional": "Windows 11 Pro 10.0.26300",
+    "python": "3.14.7",
     "mongodb": "9.0.2",
     "pacotes": {
       "fastapi": "0.165.2",
@@ -20,7 +21,7 @@
     "skipped": 0
   },
   "http": {
-    "servidor": "Uvicorn real em porta local temporária",
+    "servidor": "Uvicorn real em 127.0.0.1:8000, conectado ao MongoDB local",
     "resultados": [
       {
         "rota": "/health",
