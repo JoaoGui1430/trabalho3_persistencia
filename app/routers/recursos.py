@@ -30,9 +30,9 @@ def listar_aerodromos(
     return paginar(db, 'aerodromos', filtro, paginacao, '_id' if ordenar_por == 'id' else ordenar_por)
 
 
-@router.get('/aerodromos/{id_aerodromo}', response_model=Aerodromo, tags=['Aeródromos'])
-def consultar_aerodromo(id_aerodromo: str = Path(pattern=r'^\d{1,10}$'), db: Database = Depends(get_db)):
-    return detalhe(db, 'aerodromos', id_aerodromo)
+@router.get('/aerodromos/{id_registro}', response_model=Aerodromo, tags=['Aeródromos'])
+def consultar_aerodromo(id_registro: str = Path(pattern=r'^\d{1,10}$'), db: Database = Depends(get_db)):
+    return detalhe(db, 'aerodromos', id_registro)
 
 
 @router.get('/empresas', response_model=Pagina[EmpresaAerea], tags=['Empresas aéreas'])
@@ -52,9 +52,9 @@ def listar_empresas(
     return paginar(db, 'empresas_aereas', filtro, paginacao, '_id' if ordenar_por == 'id' else ordenar_por)
 
 
-@router.get('/empresas/{codigo_icao}', response_model=EmpresaAerea, tags=['Empresas aéreas'])
-def consultar_empresa(codigo_icao: str = Path(pattern=r'^[A-Za-z]{3}$'), db: Database = Depends(get_db)):
-    return detalhe(db, 'empresas_aereas', codigo_icao.upper())
+@router.get('/empresas/{id_registro}', response_model=EmpresaAerea, tags=['Empresas aéreas'])
+def consultar_empresa(id_registro: str = Path(pattern=r'^[A-Za-z]{3}$'), db: Database = Depends(get_db)):
+    return detalhe(db, 'empresas_aereas', id_registro.upper())
 
 
 @router.get('/pistas', response_model=Pagina[Pista], tags=['Pistas'])
@@ -76,9 +76,9 @@ def listar_pistas(
     return paginar(db, 'pistas', filtro, paginacao, '_id' if ordenar_por == 'id' else ordenar_por)
 
 
-@router.get('/pistas/{id_pista}', response_model=Pista, tags=['Pistas'])
-def consultar_pista(id_pista: str = Path(pattern=r'^[a-f0-9]{24}$'), db: Database = Depends(get_db)):
-    return detalhe(db, 'pistas', id_pista)
+@router.get('/pistas/{id_registro}', response_model=Pista, tags=['Pistas'])
+def consultar_pista(id_registro: str = Path(pattern=r'^[a-f0-9]{24}$'), db: Database = Depends(get_db)):
+    return detalhe(db, 'pistas', id_registro)
 
 
 @router.get('/concessoes', response_model=Pagina[Concessao], tags=['Concessões'])
@@ -102,7 +102,7 @@ def listar_concessoes(
     return paginar(db, 'concessoes', filtro, paginacao, '_id' if ordenar_por == 'id' else ordenar_por)
 
 
-@router.get('/concessoes/{id_concessao}', response_model=Concessao, tags=['Concessões'])
-def consultar_concessao(id_concessao: str = Path(min_length=1, max_length=100, pattern=r'^[a-z0-9]+(?:-[a-z0-9]+)*$'),
+@router.get('/concessoes/{id_registro}', response_model=Concessao, tags=['Concessões'])
+def consultar_concessao(id_registro: str = Path(min_length=1, max_length=100, pattern=r'^[a-z0-9]+(?:-[a-z0-9]+)*$'),
                        db: Database = Depends(get_db)):
-    return detalhe(db, 'concessoes', id_concessao)
+    return detalhe(db, 'concessoes', id_registro)

@@ -3,10 +3,10 @@ import logging
 from fastapi import Depends, FastAPI, Request
 from fastapi.responses import JSONResponse
 from pymongo.database import Database
-from pymongo.errors import PyMongoError
+from pymongo.errors import DuplicateKeyError, PyMongoError
 
 from app.database import COLECOES, get_db
-from app.routers import recursos, voos
+from app.routers import cadastros, recursos, voos
 
 logging.basicConfig(level=logging.INFO, format='%(levelname)s %(name)s: %(message)s')
 logger = logging.getLogger('api_aviacao')
@@ -15,12 +15,19 @@ app = FastAPI(title='API de Aviação - Nordeste', version='0.1.0',
     description='Voos nacionais ligados ao Nordeste, agosto a outubro de 2026.')
 app.include_router(voos.router)
 app.include_router(recursos.router)
+for _cadastro in cadastros.CADASTROS:
+    app.include_router(cadastros.montar(_cadastro))
 
 
 @app.exception_handler(PyMongoError)
 async def erro_banco(request: Request, exc: PyMongoError):
     logger.error('Falha MongoDB em %s %s (%s)', request.method, request.url.path, type(exc).__name__)
     return JSONResponse(status_code=503, content={'detail': 'MongoDB indisponível. Confira o serviço e as variáveis do .env.'})
+
+
+@app.exception_handler(DuplicateKeyError)
+async def erro_duplicidade(request: Request, exc: DuplicateKeyError):
+    return JSONResponse(status_code=409, content={'detail': 'Já existe registro com estes dados únicos.'})
 
 
 @app.get('/', tags=['Sistema'])

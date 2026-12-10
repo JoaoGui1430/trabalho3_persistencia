@@ -100,10 +100,10 @@ O importador valida os cinco arquivos e as referências antes da primeira escrit
 | Recurso | Listagem paginada | Consulta individual |
 |---|---|---|
 | Voos | `GET /voos` | `GET /voos/{id_voo}` |
-| Aeródromos | `GET /aerodromos` | `GET /aerodromos/{id_aerodromo}` |
-| Pistas | `GET /pistas` | `GET /pistas/{id_pista}` |
-| Empresas | `GET /empresas` | `GET /empresas/{codigo_icao}` |
-| Concessões | `GET /concessoes` | `GET /concessoes/{id_concessao}` |
+| Aeródromos | `GET /aerodromos` | `GET /aerodromos/{id_registro}` |
+| Pistas | `GET /pistas` | `GET /pistas/{id_registro}` |
+| Empresas | `GET /empresas` | `GET /empresas/{id_registro}` |
+| Concessões | `GET /concessoes` | `GET /concessoes/{id_registro}` |
 
 Exemplos no navegador ou Swagger:
 
