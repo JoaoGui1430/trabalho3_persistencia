@@ -23,8 +23,7 @@ class Cadastro:
     imutaveis: tuple[str, ...] = ('id',)
     # (campo do documento, coleção alvo, campo alvo, o campo é uma lista?)
     referencias: tuple[tuple[str, str, str, bool], ...] = ()
-    # (coleção que referencia, campo que guarda o identificador)
-    bloqueios: tuple[tuple[str, str], ...] = ()
+    bloqueios: tuple[tuple[str, str, str], ...] = ()
     # campos únicos além do identificador, conferidos antes da inserção em lote
     campos_unicos: tuple[str, ...] = ()
     # campos que podem filtrar as operações em lote (PATCH e DELETE /lote)
@@ -34,12 +33,15 @@ class Cadastro:
 CADASTROS = (
     Cadastro('aerodromos', Aerodromo, '/aerodromos', 'Aeródromos',
              imutaveis=('id', 'codigo_oaci'),
-             bloqueios=(('voos', 'origem_id'), ('voos', 'destino_id'), ('pistas', 'aerodromo_id')),
+             bloqueios=(('voos', 'origem_id', '_id'), ('voos', 'destino_id', '_id'),
+                        ('pistas', 'aerodromo_id', '_id'),
+                        ('concessoes', 'aeroportos_recorte_oaci', 'codigo_oaci')),
              campos_unicos=('codigo_oaci',),
              filtro_lote=('uf', 'tipo_uso')),
     Cadastro('empresas_aereas', EmpresaAerea, '/empresas', 'Empresas aéreas',
              imutaveis=('id', 'codigo_icao'),
-             bloqueios=(('voos', 'empresa_icao'),),
+             bloqueios=(('voos', 'empresa_icao', '_id'),),
+             campos_unicos=('codigo_icao',),
              filtro_lote=('uf', 'situacao')),
     Cadastro('pistas', Pista, '/pistas', 'Pistas',
              referencias=(('aerodromo_id', 'aerodromos', '_id', False),),
@@ -95,8 +97,11 @@ def _verificar_imutaveis(cadastro: Cadastro, existente: dict, novos: dict) -> No
 
 
 def _verificar_bloqueios(db: Database, cadastro: Cadastro, id_registro: str) -> None:
-    for colecao, campo in cadastro.bloqueios:
-        if db[colecao].find_one({campo: id_registro}, {'_id': 1}) is not None:
+    if not cadastro.bloqueios:
+        return
+    documento = _buscar(db, cadastro, id_registro)
+    for colecao, campo, campo_origem in cadastro.bloqueios:
+        if db[colecao].find_one({campo: documento[campo_origem]}, {'_id': 1}) is not None:
             logger.warning('Remoção bloqueada: %s id=%s referenciado por %s.%s',
                            cadastro.colecao, id_registro, colecao, campo)
             raise HTTPException(409, f'Não é possível remover: há registros em {colecao} que referenciam este cadastro.')

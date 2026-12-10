@@ -1,8 +1,8 @@
 {
   "data_validacao": "2026-12-10",
   "ambiente": {
-    "sistema_operacional": "Windows 11 Pro 10.0.26300",
-    "python": "3.14.7",
+    "sistema_operacional": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.3",
     "mongodb": "9.0.2",
     "pacotes": {
       "fastapi": "0.165.2",
@@ -11,48 +11,87 @@
       "pydantic": "2.14.4",
       "python-dotenv": "1.2.4",
       "pytest": "9.2.0",
-      "httpx2": "2.18.1"
+      "httpx2": "2.18.1",
+      "matplotlib": "3.11.2"
     }
   },
   "testes": {
-    "tests": 47,
+    "tests": 86,
     "failures": 0,
     "errors": 0,
     "skipped": 0
   },
   "http": {
-    "servidor": "Uvicorn real em 127.0.0.1:8000, conectado ao MongoDB local",
+    "servidor": "Uvicorn real em porta e banco temporários",
     "resultados": [
       {
+        "metodo": "GET",
         "rota": "/health",
         "status": 200
       },
       {
+        "metodo": "GET",
         "rota": "/docs",
         "status": 200
       },
       {
+        "metodo": "GET",
         "rota": "/openapi.json",
         "status": 200
       },
       {
-        "rota": "/voos?empresa=AZU&origem=SBFZ&competencia=2026-09&limite=2",
+        "metodo": "POST",
+        "rota": "/empresas",
+        "status": 422
+      },
+      {
+        "metodo": "POST",
+        "rota": "/empresas/lote",
+        "status": 409
+      },
+      {
+        "metodo": "POST",
+        "rota": "/empresas/lote",
+        "status": 201
+      },
+      {
+        "metodo": "GET",
+        "rota": "/empresas/ZZU",
         "status": 200
       },
       {
-        "rota": "/aerodromos?uf=CE",
-        "status": 200
+        "metodo": "POST",
+        "rota": "/aerodromos",
+        "status": 201
       },
       {
-        "rota": "/pistas?aerodromo_id=67",
-        "status": 200
+        "metodo": "POST",
+        "rota": "/aerodromos",
+        "status": 201
       },
       {
-        "rota": "/empresas/AZU",
-        "status": 200
+        "metodo": "POST",
+        "rota": "/concessoes",
+        "status": 201
       },
       {
-        "rota": "/concessoes/004-anac-2017-sbfz",
+        "metodo": "DELETE",
+        "rota": "/aerodromos/9000000001",
+        "status": 409
+      },
+      {
+        "metodo": "DELETE",
+        "rota": "/aerodromos/lote",
+        "status": 409
+      },
+      {
+        "metodo": "DELETE",
+        "rota": "/concessoes/teste-crud-concessao",
+        "status": 204
+      },
+      {
+        "metodo": "DELETE",
+        "rota": "/aerodromos/lote",
         "status": 200
       }
     ],

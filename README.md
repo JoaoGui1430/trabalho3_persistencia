@@ -69,7 +69,7 @@ dados/aviacao/
 
 ## Instalação e primeira carga — PowerShell
 
-É necessário Python 3.14 e um MongoDB em execução na porta configurada. O projeto foi validado com Python 3.14.7 e MongoDB 9.0.2. As versões exatas e os resultados estão em [docs/validacao.json](docs/validacao.json). Não é necessário Docker nem MongoDB Atlas.
+É necessário Python 3.14 e um MongoDB em execução na porta configurada. As versões exatas usadas nos testes e os resultados estão em [docs/validacao.json](docs/validacao.json). Não é necessário Docker nem MongoDB Atlas.
 
 Na raiz do projeto:
 
@@ -109,7 +109,7 @@ O importador valida os cinco arquivos e as referências antes da primeira escrit
 | Empresas | `GET /empresas` | `GET /empresas/{id_registro}` |
 | Concessões | `GET /concessoes` | `GET /concessoes/{id_registro}` |
 
-Os cadastros (aeródromos, empresas, pistas e concessões) também aceitam `POST /{recurso}` para inserir (201), `PUT` e `PATCH /{recurso}/{id_registro}` para alterar (200) e `DELETE /{recurso}/{id_registro}` para remover (204). Também há operações em lote: `POST /{recurso}/lote` insere vários registros de uma vez, e `PATCH` e `DELETE /{recurso}/lote` alteram ou removem os registros que atendem a um filtro (aeródromos, empresas e pistas). Tudo é validado antes da gravação: se um item falhar, nada é gravado. Os voos são somente leitura, porque são dados da ANAC. Uma pista ou concessão só é criada se referenciar aeródromos existentes, e não é possível remover um aeródromo ou empresa que tenha voos (409). Os identificadores não podem ser alterados.
+Os cadastros (aeródromos, empresas, pistas e concessões) também aceitam `POST /{recurso}` para inserir (201), `PUT` e `PATCH /{recurso}/{id_registro}` para alterar (200) e `DELETE /{recurso}/{id_registro}` para remover (204). Também há operações em lote: `POST /{recurso}/lote` insere vários registros de uma vez, e `PATCH` e `DELETE /{recurso}/lote` alteram ou removem os registros que atendem a um filtro (aeródromos, empresas e pistas). Os dados, os códigos únicos e as referências são conferidos antes da inserção; lotes inválidos ou com conflitos detectados são recusados antes de gravar. Os voos são somente leitura, porque são dados da ANAC. Uma pista ou concessão só é criada se referenciar aeródromos existentes. A remoção de um aeródromo referenciado por voos, pistas ou concessões, ou de uma empresa que tenha voos, retorna 409. Nas empresas, `id` e `codigo_icao` devem ser iguais. Os identificadores não podem ser alterados.
 
 Estatísticas, com `$group`, `$sort`, `$project` e `$lookup`:
 

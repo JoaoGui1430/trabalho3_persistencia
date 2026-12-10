@@ -1,7 +1,7 @@
 from datetime import date
-from typing import Generic, Literal, TypeVar
+from typing import Generic, Literal, Self, TypeVar
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 
 class Documento(BaseModel):
@@ -56,6 +56,12 @@ class EmpresaAerea(Documento):
     data_instrumento: date | None
     situacao: str | None
     data_atualizacao_fonte: date
+
+    @model_validator(mode='after')
+    def validar_identificador(self) -> Self:
+        if self.id != self.codigo_icao:
+            raise ValueError('O id deve ser igual ao código ICAO da empresa.')
+        return self
 
 
 class Pista(Documento):

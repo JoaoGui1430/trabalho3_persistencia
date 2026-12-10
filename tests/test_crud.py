@@ -150,3 +150,66 @@ def test_cadastros_nao_aceitam_operacoes_fora_do_crud(api):
     assert api.delete('/voos/' + '0' * 24).status_code == 405
     assert api.put('/voos/' + '0' * 24, json={}).status_code == 405
     assert api.patch('/voos/' + '0' * 24, json={}).status_code == 405
+
+
+@pytest.mark.parametrize('em_lote', [False, True])
+def test_empresa_com_id_divergente_e_recusada_sem_gravar(api, db, limpo, em_lote):
+    invalida = empresa(codigo_icao='ZZU')
+    if em_lote:
+        response = api.post('/empresas/lote', json=[
+            empresa(), empresa(id='ZZU', codigo_icao='ZZT')])
+    else:
+        response = api.post('/empresas', json=invalida)
+    assert response.status_code == 422
+    assert 'id deve ser igual' in response.text
+    assert db.empresas_aereas.count_documents({'_id': {'$in': [EMPRESA_ID, 'ZZU']}}) == 0
+
+
+def test_lote_verifica_codigo_icao_existente_antes_de_gravar(api, db, limpo):
+    legado = empresa(id='ZZV', codigo_icao=EMPRESA_ID)
+    legado['_id'] = legado.pop('id')
+    db.empresas_aereas.insert_one(legado)
+    try:
+        response = api.post('/empresas/lote', json=[
+            empresa(id='ZZU', codigo_icao='ZZU'), empresa()])
+        assert response.status_code == 409
+        assert db.empresas_aereas.count_documents({'_id': {'$in': [EMPRESA_ID, 'ZZU']}}) == 0
+        assert db.empresas_aereas.find_one({'_id': 'ZZV'})['codigo_icao'] == EMPRESA_ID
+    finally:
+        db.empresas_aereas.delete_many({'_id': {'$in': ['ZZU', 'ZZV']}})
+
+
+def test_lote_de_empresas_validas_pode_ser_consultado_por_icao(api, db, limpo):
+    try:
+        response = api.post('/empresas/lote', json=[empresa(), empresa(id='ZZU', codigo_icao='ZZU')])
+        assert response.status_code == 201
+        assert response.json() == {'inseridos': 2}
+        for codigo in (EMPRESA_ID, 'ZZU'):
+            detail = api.get(f'/empresas/{codigo}')
+            assert detail.status_code == 200
+            assert detail.json()['id'] == detail.json()['codigo_icao'] == codigo
+    finally:
+        db.empresas_aereas.delete_many({'_id': 'ZZU'})
+
+
+@pytest.mark.parametrize('em_lote', [False, True])
+def test_remocao_de_aerodromo_referenciado_por_concessao_e_bloqueada(api, db, limpo, em_lote):
+    assert api.post('/aerodromos', json=aerodromo(uf='XX')).status_code == 201
+    contrato = concessao(aeroportos_oaci=['TSTA'], aeroportos_recorte_oaci=['TSTA'])
+    assert api.post('/concessoes', json=contrato).status_code == 201
+    id_livre = '9000000002'
+    try:
+        if em_lote:
+            assert api.post('/aerodromos', json=aerodromo(id=id_livre, codigo_oaci='TSTB', uf='XX')).status_code == 201
+            response = api.request('DELETE', '/aerodromos/lote', json={'uf': 'XX'})
+            assert db.aerodromos.find_one({'_id': id_livre}) is not None
+        else:
+            response = api.delete(f'/aerodromos/{AERODROMO_ID}')
+        assert response.status_code == 409
+        assert 'concessoes' in response.json()['detail']
+        assert api.get(f'/aerodromos/{AERODROMO_ID}').status_code == 200
+        assert api.get(f'/concessoes/{CONCESSAO_ID}').status_code == 200
+        assert api.delete(f'/concessoes/{CONCESSAO_ID}').status_code == 204
+        assert api.delete(f'/aerodromos/{AERODROMO_ID}').status_code == 204
+    finally:
+        db.aerodromos.delete_many({'_id': id_livre})
