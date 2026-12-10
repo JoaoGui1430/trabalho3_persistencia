@@ -1,4 +1,5 @@
 import logging
+import time
 
 from fastapi import Depends, FastAPI, Request
 from fastapi.responses import JSONResponse
@@ -18,6 +19,21 @@ app.include_router(recursos.router)
 app.include_router(estatisticas.router)
 for _cadastro in cadastros.CADASTROS:
     app.include_router(cadastros.montar(_cadastro))
+
+
+@app.middleware('http')
+async def registrar_requisicao(request: Request, call_next):
+    inicio = time.perf_counter()
+    rota = request.url.path + (f'?{request.url.query}' if request.url.query else '')
+    try:
+        response = await call_next(request)
+    except Exception:
+        logger.exception('%s %s -> erro interno', request.method, rota)
+        raise
+    duracao_ms = (time.perf_counter() - inicio) * 1000
+    nivel = logging.WARNING if response.status_code >= 400 else logging.INFO
+    logger.log(nivel, '%s %s -> %s (%.1f ms)', request.method, rota, response.status_code, duracao_ms)
+    return response
 
 
 @app.exception_handler(PyMongoError)

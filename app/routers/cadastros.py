@@ -1,3 +1,4 @@
+import logging
 from dataclasses import dataclass
 from datetime import date, datetime, time, timezone
 from typing import Annotated
@@ -10,6 +11,7 @@ from app.database import get_db
 from app.schemas import Aerodromo, Concessao, Documento, EmpresaAerea, Pista, serializar
 
 IDENTIFICADOR = Annotated[str, Path(min_length=1, max_length=150)]
+logger = logging.getLogger('api_aviacao.cadastros')
 
 
 @dataclass(frozen=True)
@@ -85,6 +87,8 @@ def _verificar_imutaveis(cadastro: Cadastro, existente: dict, novos: dict) -> No
 def _verificar_bloqueios(db: Database, cadastro: Cadastro, id_registro: str) -> None:
     for colecao, campo in cadastro.bloqueios:
         if db[colecao].find_one({campo: id_registro}, {'_id': 1}) is not None:
+            logger.warning('Remoção bloqueada: %s id=%s referenciado por %s.%s',
+                           cadastro.colecao, id_registro, colecao, campo)
             raise HTTPException(409, f'Não é possível remover: há registros em {colecao} que referenciam este cadastro.')
 
 
@@ -110,6 +114,7 @@ def montar(cadastro: Cadastro) -> APIRouter:
             raise HTTPException(409, 'Já existe registro com este identificador.')
         _verificar_referencias(db, cadastro, documento)
         db[colecao].insert_one(documento)
+        logger.info('Inserido %s id=%s', colecao, documento['_id'])
         return serializar(_buscar(db, cadastro, documento['_id']))
 
     @router.put('/{id_registro}', response_model=modelo,
@@ -123,6 +128,7 @@ def montar(cadastro: Cadastro) -> APIRouter:
         _verificar_referencias(db, cadastro, documento)
         db[colecao].update_one({'_id': id_registro},
                                {'$set': {k: v for k, v in documento.items() if k != '_id'}})
+        logger.info('Substituído %s id=%s', colecao, id_registro)
         return serializar(_buscar(db, cadastro, id_registro))
 
     @router.patch('/{id_registro}', response_model=modelo,
@@ -141,6 +147,7 @@ def montar(cadastro: Cadastro) -> APIRouter:
         _verificar_referencias(db, cadastro, documento)
         db[colecao].update_one({'_id': id_registro},
                                {'$set': {k: v for k, v in documento.items() if k != '_id'}})
+        logger.info('Alterado %s id=%s campos=%s', colecao, id_registro, sorted(alteracoes))
         return serializar(_buscar(db, cadastro, id_registro))
 
     @router.delete('/{id_registro}', status_code=204,
@@ -149,6 +156,7 @@ def montar(cadastro: Cadastro) -> APIRouter:
         _buscar(db, cadastro, id_registro)
         _verificar_bloqueios(db, cadastro, id_registro)
         db[colecao].delete_one({'_id': id_registro})
+        logger.info('Removido %s id=%s', colecao, id_registro)
         return Response(status_code=204)
 
     return router
