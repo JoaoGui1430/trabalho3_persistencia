@@ -1,3 +1,4 @@
 -r requirements.txt
 pytest==9.2.0
+# Usado pelo fastapi.testclient (Starlette). O pacote é httpx2, não httpx.
 httpx2==2.18.1
