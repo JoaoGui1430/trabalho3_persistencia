@@ -1,5 +1,5 @@
 {
-  "servidor": "Uvicorn real em porta local temporária",
+  "servidor": "Uvicorn real em 127.0.0.1:8000, conectado ao MongoDB local",
   "resultados": [
     {
       "rota": "/health",
