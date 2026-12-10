@@ -105,6 +105,22 @@ O importador valida os cinco arquivos e as referências antes da primeira escrit
 | Empresas | `GET /empresas` | `GET /empresas/{id_registro}` |
 | Concessões | `GET /concessoes` | `GET /concessoes/{id_registro}` |
 
+Os cadastros (aeródromos, empresas, pistas e concessões) também aceitam `POST /{recurso}` para inserir (201), `PUT` e `PATCH /{recurso}/{id_registro}` para alterar (200) e `DELETE /{recurso}/{id_registro}` para remover (204). Os voos são somente leitura, porque são dados da ANAC. Uma pista ou concessão só é criada se referenciar aeródromos existentes, e não é possível remover um aeródromo ou empresa que tenha voos (409). Os identificadores não podem ser alterados.
+
+Estatísticas, com `$group`, `$sort`, `$project` e `$lookup`:
+
+- `GET /estatisticas/empresas?competencia=2026-09`: voos, cancelamentos, taxa e atraso médio por empresa.
+- `GET /estatisticas/meses`: totais mensais.
+- `GET /estatisticas/rotas?limite=10`: rotas mais movimentadas, com nome dos aeródromos.
+
+Cada requisição é registrada no log com método, rota, status e tempo. Respostas de erro saem como aviso.
+
+Exemplos de consultas com as respostas reais estão em [docs/EXEMPLOS.md](docs/EXEMPLOS.md). Para gerar os gráficos de [docs/graficos](docs/graficos):
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.analises
+```
+
 Exemplos no navegador ou Swagger:
 
 ```text
