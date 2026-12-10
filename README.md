@@ -58,14 +58,14 @@ docs/                      # modelagem e validação
 dados/aviacao/
   originais/               # arquivos oficiais, somente no ambiente local
   tratados/                # cinco CSVs usados na importação, extraídos do ZIP
-  relatorios/              # fontes, dicionário e conferências da preparação
+  relatorios/              # fontes, dicionário, ocorrências da limpeza e conferências da preparação
   base_aviacao_nordeste_2026.zip
   LEIA-ME.txt
 ```
 
 ## Instalação e primeira carga — PowerShell
 
-É necessário Python e um MongoDB em execução na porta configurada. As versões exatas usadas na validação estão em [docs/validacao.json](docs/validacao.json). Não é necessário Docker nem MongoDB Atlas.
+É necessário Python 3.14 e um MongoDB em execução na porta configurada. O projeto foi validado com Python 3.14.7 e MongoDB 9.0.2. As versões exatas e os resultados estão em [docs/validacao.json](docs/validacao.json). Não é necessário Docker nem MongoDB Atlas.
 
 Na raiz do projeto:
 
