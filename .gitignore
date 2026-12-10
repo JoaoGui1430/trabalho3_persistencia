@@ -21,3 +21,4 @@ htmlcov/
 !/dados/aviacao/relatorios/verificacao.json
 !/dados/aviacao/relatorios/referencia_professor.json
 !/dados/aviacao/relatorios/dicionario.csv
+!/dados/aviacao/relatorios/ocorrencias_limpeza.csv
